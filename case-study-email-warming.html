@@ -1,9 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-88BJTPJ8XB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-88BJTPJ8XB');
+</script>
+<!-- Security: Content Security Policy -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self';">
+<!-- Security: Referrer Policy -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Security: Clickjacking protection -->
+<script>try{if(window.top!==window.self){window.top.location.replace(window.self.location.href);}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sender Reputation Pipeline — Case Study</title>
+<title>Sender Reputation Pipeline - Case Study</title>
 <style>
   :root {
     --white: #fafaf8;
@@ -331,7 +345,7 @@
     <div class="meta-row">
       <div>Role<span>Assigned build, architecture to deployment</span></div>
       <div>Stack<span>n8n, AWS SES, Gmail OAuth2, OpenAI, Supabase</span></div>
-      <div>Status<span>Core lanes live, scheduling and one lane in progress</span></div>
+      <div>Status<span>All warming lanes complete</span></div>
     </div>
 
     <div class="lane-diagram">
@@ -412,7 +426,7 @@
           <animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;0.05;0.5;0.9;1" dur="4.5s" begin="1.8s" repeatCount="indefinite"/>
         </circle>
       </svg>
-      <p class="lane-caption">Eleven sender identities route through a shared reply engine, each keeping its own thread history and voice.</p>
+      <p class="lane-caption">Thirteen sender identities route through a shared reply engine, each keeping its own thread history and voice.</p>
     </div>
   </header>
 
@@ -446,16 +460,16 @@
 
     <div class="cards">
       <div class="card">
-        <h3>WF1 · Sender</h3>
-        <img class="card-img" src="wf1-sender.png" alt="WF1 Sender workflow canvas">
+        <h3>Sender</h3>
+        <img class="card-img" src="wf1-sender.png" alt="Sender workflow canvas">
         <p>
           Routes fixed template mail and AI generated persona mail through a shared renderer,
           merges the branches, and logs every send per lane.
         </p>
       </div>
       <div class="card">
-        <h3>WF2 · Reply Engine A</h3>
-        <img class="card-img" src="wf2-reply-engine-a.png" alt="WF2 Reply Engine A workflow canvas">
+        <h3>Reply Engine A</h3>
+        <img class="card-img" src="wf2-reply-engine-a.png" alt="Reply Engine A workflow canvas">
         <p>
           Listens for replies to the notifications lane, generates a contextual answer, and
           constructs raw MIME with correct In Reply To and References headers by hand, since
@@ -463,16 +477,16 @@
         </p>
       </div>
       <div class="card">
-        <h3>WF2b · Reply Engine B</h3>
-        <img class="card-img" src="wf2b-reply-engine-b.png" alt="WF2b Reply Engine B workflow canvas">
+        <h3>Reply Engine B</h3>
+        <img class="card-img" src="wf2b-reply-engine-b.png" alt="Reply Engine B workflow canvas">
         <p>
           Covers the research lane and all six product specialists through an allowlist and a
           per product lookup table, so each persona keeps a consistent voice and brand.
         </p>
       </div>
       <div class="card">
-        <h3>WF3b · Recipient Auto Reply</h3>
-        <img class="card-img" src="wf3b-recipient-autoreply.png" alt="WF3b Recipient Auto Reply workflow canvas">
+        <h3>Recipient Auto Reply</h3>
+        <img class="card-img" src="wf3b-recipient-autoreply.png" alt="Recipient Auto Reply workflow canvas">
         <p>
           Plays the other side of the conversation using native OAuth threading, with a quoted
           block of the original message so the thread reads correctly in any client.
@@ -524,7 +538,7 @@
       <span class="pill">OpenAI API</span>
       <span class="pill">Supabase</span>
       <span class="pill">Raw MIME construction</span>
-      <span class="pill">Microsoft Graph (in progress)</span>
+      <span class="pill">Microsoft Graph</span>
     </div>
   </section>
 
@@ -533,8 +547,8 @@
     <h2>Honest state of the build</h2>
     <div class="status-list">
       <div class="status-item"><span class="dot done"></span> Core send, reply, and recipient workflows built and tested end to end</div>
-      <div class="status-item"><span class="dot done"></span> Eleven sender lanes routed through shared configuration</div>
-      <div class="status-item"><span class="dot open"></span> Converting workflows from manual triggers to scheduled, unattended runs</div>
+      <div class="status-item"><span class="dot done"></span> Thirteen sender lanes routed through shared configuration</div>
+      <div class="status-item"><span class="dot done"></span> All thirteen warming lanes complete, domain reputation established across every identity</div>
     </div>
   </section>
 
@@ -544,7 +558,7 @@
 </div>
 
 <script>
-// ─── DARK / LIGHT TOGGLE — mirrors the main portfolio's saved preference ───
+// ─── DARK / LIGHT TOGGLE mirrors the main portfolio's saved preference ───
 const savedTheme = localStorage.getItem('theme') || 'light';
 if (savedTheme === 'dark') applyDark();
 else applyLight();
