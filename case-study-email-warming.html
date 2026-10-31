@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<!-- Security: Content Security Policy (first in head so it governs everything after it) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<!-- Security: Referrer Policy -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Security: Clickjacking fallback. The real protection is the frame-ancestors header in _headers -->
+<script>try{if(window.top!==window.self){window.top.location.replace(window.self.location.href);}}catch(e){}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-88BJTPJ8XB"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-88BJTPJ8XB');
+  gtag('config', 'G-88BJTPJ8XB', { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
-<!-- Security: Content Security Policy -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self';">
-<!-- Security: Referrer Policy -->
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- Security: Clickjacking protection -->
-<script>try{if(window.top!==window.self){window.top.location.replace(window.self.location.href);}}catch(e){}</script>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sender Reputation Pipeline - Case Study</title>
+<title>Sender Reputation Pipeline — Case Study</title>
 <style>
   :root {
     --white: #fafaf8;
@@ -548,7 +548,7 @@
     <div class="status-list">
       <div class="status-item"><span class="dot done"></span> Core send, reply, and recipient workflows built and tested end to end</div>
       <div class="status-item"><span class="dot done"></span> Thirteen sender lanes routed through shared configuration</div>
-      <div class="status-item"><span class="dot done"></span> All thirteen warming lanes complete, domain reputation established across every identity</div>
+      <div class="status-item"><span class="dot done"></span> All thirteen warming lanes complete — domain reputation established across every identity</div>
     </div>
   </section>
 
@@ -558,7 +558,7 @@
 </div>
 
 <script>
-// ─── DARK / LIGHT TOGGLE mirrors the main portfolio's saved preference ───
+// ─── DARK / LIGHT TOGGLE — mirrors the main portfolio's saved preference ───
 const savedTheme = localStorage.getItem('theme') || 'light';
 if (savedTheme === 'dark') applyDark();
 else applyLight();

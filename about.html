@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Security: Content Security Policy (first in head so it governs everything after it) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<!-- Security: Referrer Policy -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Security: Clickjacking fallback. The real protection is the frame-ancestors header in _headers -->
+<script>try{if(window.top!==window.self){window.top.location.replace(window.self.location.href);}}catch(e){}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-88BJTPJ8XB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-88BJTPJ8XB', { allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More About Paul · Nexhull</title>
+<meta name="description" content="The story behind Adebayo Paul Femi, and Nexhull, the infrastructure company he is building for fintech in Africa.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --white:#fafaf8;--black:#0e0e0d;--gray:#f2f1ef;--border:#e4e3df;--muted:#9a9990;--green:#2d6a4f;
+  --body:#5a5a58;
+}
+body.dark{
+  --white:#0e0e0d;--black:#fafaf8;--gray:#1a1a18;--border:#2a2a28;--muted:#6a6a68;--green:#4ade80;
+  --body:#a0a09e;
+}
+body{
+  background:var(--white);color:var(--black);
+  font-family:'Calibri',Calibri,Arial,sans-serif;font-size:15px;font-weight:400;line-height:1.6;
+  overflow-x:hidden;transition:background .25s,color .25s;
+}
+a{color:inherit}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  padding:1rem 3rem;background:rgba(250,250,248,.94);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+body.dark nav{background:rgba(14,14,13,.94)}
+.nav-logo{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.75rem;color:var(--black);text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--black)}
+.nav-right{display:flex;gap:.75rem;align-items:center}
+.theme-toggle{
+  display:flex;align-items:center;gap:.5rem;cursor:pointer;background:none;
+  border:1px solid var(--border);border-radius:100px;padding:.35rem .75rem;transition:border-color .15s;color:var(--black);
+}
+.theme-toggle:hover{border-color:var(--black)}
+.theme-toggle-icon{font-size:.85rem;line-height:1}
+.theme-toggle-lbl{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav-cta{
+  font-size:.78rem;font-weight:500;padding:.45rem 1.2rem;border:1px solid var(--black);
+  color:var(--black);text-decoration:none;border-radius:100px;transition:background .15s,color .15s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--black);color:var(--white)}
+
+/* SHARED */
+.wrap{padding:6rem 3rem;max-width:1280px;margin:0 auto}
+.divider{width:100%;height:1px;background:var(--border)}
+.lbl{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.sh{font-family:'Times New Roman',Times,serif;font-size:clamp(2.5rem,4.5vw,4.25rem);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin-bottom:3.5rem}
+.sh em{font-style:italic;color:var(--muted)}
+.lead{font-family:'Times New Roman',Times,serif;font-size:1.5rem;line-height:1.55;letter-spacing:-.01em;font-weight:500;margin-bottom:1.5rem}
+.body{font-size:.95rem;color:var(--body);line-height:1.85;font-weight:300}
+.body p+p{margin-top:1.1rem}
+.btn-dark{font-size:.8rem;font-weight:500;padding:.65rem 1.5rem;background:var(--black);color:var(--white);border-radius:100px;text-decoration:none;transition:opacity .15s;display:inline-block}
+.btn-dark:hover{opacity:.8}
+.btn-ghost{font-size:.8rem;padding:.65rem 1.5rem;border:1px solid var(--border);border-radius:100px;color:var(--black);text-decoration:none;transition:border-color .15s;display:inline-block}
+.btn-ghost:hover{border-color:var(--black)}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.5rem}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* HERO */
+.hero{padding:10rem 3rem 5rem;max-width:1280px;margin:0 auto}
+.eyebrow{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--border)}
+.hero h1{font-family:'Times New Roman',Times,serif;font-size:clamp(3.5rem,8.5vw,8.5rem);line-height:.95;letter-spacing:-.02em;font-weight:600;margin-bottom:2.5rem}
+.hero h1 em{font-style:italic;color:var(--muted)}
+.hero .lead{max-width:760px}
+
+/* STORY */
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:start}
+.facts{border-top:1px solid var(--border)}
+.fact{display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:1.15rem 0;border-bottom:1px solid var(--border)}
+.fact-k{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
+.fact-v{font-size:.95rem;line-height:1.5}
+
+/* NIGHT SKY (dark mode) */
+#weather-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity 1s ease}
+#weather-canvas.visible{opacity:1}
+.hero,.divider,section,footer{position:relative;z-index:1}
+
+/* NEXHULL */
+.nx-head{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:end;margin-bottom:4.5rem}
+.nx-head .sh{margin-bottom:0}
+.tagline{font-family:'Times New Roman',Times,serif;font-style:italic;font-size:1.35rem;line-height:1.45;color:var(--muted);border-left:2px solid var(--green);padding-left:1.25rem}
+.hull-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:4rem;align-items:center}
+.hull svg{width:100%;height:auto;display:block;overflow:visible}
+.hull .band{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.hull.in .band{opacity:1;transform:none}
+.hull .band text{font-family:'Calibri',Calibri,Consolas,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.hull .deck{stroke:var(--black);stroke-width:1.5;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.6s ease .9s;fill:none}
+.hull.in .deck{stroke-dashoffset:0}
+.hull .water{stroke:var(--muted);stroke-width:1;fill:none;stroke-dasharray:4 6;opacity:.7}
+.layers{border-top:1px solid var(--border)}
+.layer{display:grid;grid-template-columns:2.25rem 1fr;gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--border);cursor:default;transition:padding-left .25s}
+.layer:hover,.layer.on{padding-left:.5rem}
+.layer-n{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.7rem;color:var(--muted);padding-top:.25rem}
+.layer-t{font-family:'Times New Roman',Times,serif;font-size:1.35rem;font-weight:600;letter-spacing:-.01em;margin-bottom:.25rem}
+.layer-d{font-size:.88rem;color:var(--body);line-height:1.6;font-weight:300}
+.layer.on .layer-t{color:var(--green)}
+.veil{filter:blur(6px);user-select:none;pointer-events:none}
+.layers-note{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:1.1rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:5rem}
+.card{padding:1.75rem;background:var(--gray);border:1px solid var(--border);border-radius:4px}
+.card-k{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.card-t{font-family:'Times New Roman',Times,serif;font-size:1.45rem;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:.6rem}
+.card-d{font-size:.86rem;color:var(--body);line-height:1.65;font-weight:300}
+.route{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 .2rem;font-family:'Calibri',Calibri,Consolas,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.route .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.route .dot.next{background:none;border:1px solid var(--green)}
+.route .line{flex:0 0 38px;height:1px;background:var(--border)}
+
+/* BEYOND */
+.beyond{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;border-top:1px solid var(--border);padding-top:2.5rem}
+.b-t{font-family:'Times New Roman',Times,serif;font-size:1.5rem;font-weight:600;letter-spacing:-.01em;margin-bottom:.6rem}
+.b-d{font-size:.9rem;color:var(--body);line-height:1.75;font-weight:300}
+.b-d a{color:var(--black);text-underline-offset:3px}
+
+footer{padding:1.5rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.fl,.fr{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.65rem;color:var(--muted);letter-spacing:.06em}
+.fr a{color:var(--muted)}
+
+@media(max-width:1024px){
+  nav{padding:.9rem 1.5rem}
+  .nav-links{display:none}
+  .wrap{padding:5rem 1.5rem}
+  .hero{padding:8rem 1.5rem 4rem}
+  .two,.nx-head,.hull-wrap{grid-template-columns:1fr;gap:3rem}
+  .cards,.beyond{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .nav-cta{display:none}
+  .lead{font-size:1.25rem}
+  .fact{grid-template-columns:1fr;gap:.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.hull .band,.hull .deck{transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+}
+/* ── PAGE TRANSITIONS: leaving rises away, arriving flows up from underneath ── */
+html.pt-in #curtain{display:none}
+html.pt-in body>*:not(#curtain):not(nav):not(script):not(#weather-canvas):not(.modal-overlay){opacity:0;transform:translateY(60vh)}
+html.pt-in nav{opacity:0;transform:translateY(-14px)}
+html.pt-go body>*:not(#curtain):not(nav):not(script):not(#weather-canvas):not(.modal-overlay){transition:transform 1.25s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+html.pt-go nav{transition:opacity .7s ease .55s,transform .8s cubic-bezier(.16,1,.3,1) .55s}
+html.pt-out body>*:not(#curtain):not(nav):not(script):not(#weather-canvas):not(.modal-overlay){
+  transform:translateY(-32vh);opacity:0;
+  transition:transform .7s cubic-bezier(.62,0,.32,1),opacity .45s ease .2s;
+}
+html.pt-out nav{opacity:0;transition:opacity .4s ease}
+@media (prefers-reduced-motion:reduce){
+  html.pt-in body>*,html.pt-in nav{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<script>
+/* Theme before first paint: a saved choice wins, otherwise follow the device setting */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  var dark = t ? t === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (dark) document.body.classList.add('dark');
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  /* arriving from another page on this site: start hidden below, ready to flow up */
+  try {
+    if (sessionStorage.getItem('pt-nav') === '1') {
+      sessionStorage.removeItem('pt-nav');
+      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('pt-in');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<canvas id="weather-canvas" aria-hidden="true"></canvas>
+<nav>
+  <a href="index.html" class="nav-logo">Adebayo Paul Femi.</a>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#nexhull">Nexhull</a></li>
+    <li><a href="#nexlayer">NexLayer</a></li>
+    <li><a href="#beyond">Beyond work</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" type="button" title="Toggle dark/light mode">
+      <span class="theme-toggle-icon" id="theme-icon">☀</span>
+      <span class="theme-toggle-lbl" id="theme-lbl">Light</span>
+    </button>
+    <a href="index.html" class="nav-cta">Back to portfolio</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">More about me</div>
+  <h1>The person<br>behind the <em>work.</em></h1>
+  <p class="lead">My portfolio covers my experience, a few of my achievements and what interests me. This page is about my goals and aspirations, and what I am building right now: Nexhull, a company that gives African fintech a stronger foundation.</p>
+</header>
+
+<div class="divider"></div>
+
+<!-- STORY -->
+<section class="wrap" id="story">
+  <div class="lbl">My story</div>
+  <h2 class="sh">From physics to <em>intelligence.</em></h2>
+  <div class="two reveal">
+    <div>
+      <p class="lead">Growing up, I always wondered how things work, how the universe is built and why the world behaves the way it does. The quantum side of it fascinated me most, and that curiosity led me to study physics. It still shapes how I solve problems: I look past the symptoms, find the system underneath, and improve it at its source.</p>
+      <div class="body" style="margin-top:1.5rem">
+        <p>I am a huge YouTube fan of Neil deGrasse Tyson and Brian Cox, and I follow every piece of tech news I can get my hands on.</p>
+      </div>
+    </div>
+    <div>
+      <div class="body">
+        <p>I studied Physics at the Federal University of Technology, Akure, and graduated in 2018. Since then I have spent more than seven years across fintech, product operations, data analytics, QA automation and public health data systems.</p>
+        <p>I am based in Lagos and work remotely with teams in the US, the UK and across Nigeria. The thread through all of it is the same: turning messy operational data into decisions that leaders can actually act on.</p>
+        <p>Along the way I kept running into the same wall. Brilliant fintech teams spend months rebuilding the same plumbing before they can serve a single customer. That wall is why Nexhull exists.</p>
+      </div>
+      <div class="facts" style="margin-top:2.5rem">
+        <div class="fact"><div class="fact-k">Based in</div><div class="fact-v">Lagos, Nigeria · working remotely across time zones</div></div>
+        <div class="fact"><div class="fact-k">Trained in</div><div class="fact-v">B.Sc. Physics, Federal University of Technology, Akure</div></div>
+        <div class="fact"><div class="fact-k">Certified</div><div class="fact-v">FMVA and BIDA (Corporate Finance Institute) · Certified Business Analyst (IIBA)</div></div>
+        <div class="fact"><div class="fact-k">Building</div><div class="fact-v">Nexhull, founder</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NEXHULL -->
+<section class="wrap" id="nexhull">
+  <div class="lbl">What I am building</div>
+  <div class="nx-head reveal">
+    <h2 class="sh">Nexhull.<br><em>The foundation.</em></h2>
+    <p class="tagline">“Building solutions for tech’s infrastructure.”</p>
+  </div>
+
+  <div class="two reveal" style="margin-bottom:5rem">
+    <div>
+      <p class="lead">People often ask me what Nexhull means, and why that name. The simplest answer starts with a ship. A hull is the part that everything else stands on. You rarely see it, but nothing floats without it.</p>
+    </div>
+    <div class="body">
+      <p>Nexhull is named for that idea: the foundation that lets infrastructure thrive. Before a fintech can launch, it needs identity checks, risk scoring, banking partners and data protection that satisfies regulators. Most teams build all of that from scratch, slowly and expensively, before they ship anything their customers can see.</p>
+      <p>Nexhull builds that foundation once, properly, so founders can spend their time on the product above the waterline.</p>
+    </div>
+  </div>
+
+  <div id="nexlayer" class="lbl">First product</div>
+  <h3 class="sh" style="font-size:clamp(2rem,3.5vw,3.25rem);margin-bottom:3rem">NexLayer, in <em>five layers.</em></h3>
+
+  <div class="hull-wrap">
+    <div class="hull" id="hull" aria-hidden="true">
+      <svg viewBox="0 0 560 360">
+        <defs><filter id="veil" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4.5"/></filter></defs>
+        <!-- waterline -->
+        <path class="water" d="M0 118 Q70 108 140 118 T280 118 T420 118 T560 118"/>
+        <!-- five hull layers, deck at the top, keel at the bottom -->
+        <g class="band" data-i="0" style="transition-delay:.05s"><path d="M40 70 L520 70 L510 120 L50 120 Z"/><text x="280" y="100" text-anchor="middle" filter="url(#veil)">Layer name</text></g>
+        <g class="band" data-i="1" style="transition-delay:.2s"><path d="M50 126 L510 126 L494 176 L66 176 Z"/><text x="280" y="156" text-anchor="middle" filter="url(#veil)">Layer name</text></g>
+        <g class="band" data-i="2" style="transition-delay:.35s"><path d="M66 182 L494 182 L468 232 L92 232 Z"/><text x="280" y="212" text-anchor="middle" filter="url(#veil)">Layer name</text></g>
+        <g class="band" data-i="3" style="transition-delay:.5s"><path d="M92 238 L468 238 L428 286 L132 286 Z"/><text x="280" y="267" text-anchor="middle" filter="url(#veil)">Layer name</text></g>
+        <g class="band" data-i="4" style="transition-delay:.65s"><path d="M132 292 L428 292 Q380 340 280 342 Q180 340 132 292 Z"/><text x="280" y="321" text-anchor="middle" filter="url(#veil)">Layer name</text></g>
+        <!-- deck line -->
+        <path class="deck" d="M20 70 L540 70"/>
+        <path class="deck" d="M250 70 L250 30 L310 30 L310 70"/>
+      </svg>
+    </div>
+    <div class="layers reveal" id="layers" role="note" aria-label="The five layers of NexLayer. Details are kept private until launch.">
+      <div class="layer" data-i="4"><div class="layer-n">01</div><div class="veil" aria-hidden="true"><div class="layer-t">Layer name</div><div class="layer-d">A short description of what this layer does for fintech teams will appear here.</div></div></div>
+      <div class="layer" data-i="3"><div class="layer-n">02</div><div class="veil" aria-hidden="true"><div class="layer-t">Layer name</div><div class="layer-d">A short description of what this layer does for fintech teams will appear here.</div></div></div>
+      <div class="layer" data-i="2"><div class="layer-n">03</div><div class="veil" aria-hidden="true"><div class="layer-t">Layer name</div><div class="layer-d">A short description of what this layer does for fintech teams will appear here.</div></div></div>
+      <div class="layer" data-i="1"><div class="layer-n">04</div><div class="veil" aria-hidden="true"><div class="layer-t">Layer name</div><div class="layer-d">A short description of what this layer does for fintech teams will appear here.</div></div></div>
+      <div class="layer" data-i="0"><div class="layer-n">05</div><div class="veil" aria-hidden="true"><div class="layer-t">Layer name</div><div class="layer-d">A short description of what this layer does for fintech teams will appear here.</div></div></div>
+      <p class="layers-note">Layer details are kept private until launch</p>
+    </div>
+  </div>
+
+  <div class="cards reveal" role="note" aria-label="Plans and progress. Details are kept private until launch.">
+    <div class="card">
+      <div class="veil" aria-hidden="true">
+        <div class="card-k">Section label</div>
+        <div class="card-t">Section heading here.</div>
+        <div class="card-d">A short description of this part of the plan will appear here once it is ready to be shared with everyone.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="veil" aria-hidden="true">
+        <div class="card-k">Section label</div>
+        <div class="card-t">Section heading here.</div>
+        <div class="card-d">A short description of this part of the plan will appear here once it is ready to be shared with everyone.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="veil" aria-hidden="true">
+        <div class="card-k">Section label</div>
+        <div class="card-t">Section heading here.</div>
+        <div class="card-d">A short description of this part of the plan will appear here once it is ready to be shared with everyone.</div>
+      </div>
+    </div>
+  </div>
+  <p class="layers-note" style="margin-top:1.5rem">Plans and progress are shared at launch</p>
+
+  <div class="actions">
+    <span class="veil" aria-hidden="true"><span class="btn-dark">Button label</span></span>
+    <span class="veil" aria-hidden="true"><span class="btn-ghost">Website address ↗</span></span>
+    <a href="https://www.linkedin.com/company/nexhul" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn ↗</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BEYOND WORK -->
+<section class="wrap" id="beyond">
+  <div class="lbl">Beyond work</div>
+  <h2 class="sh">What keeps me <em>sharp.</em></h2>
+  <div class="beyond reveal">
+    <div>
+      <div class="b-t">Mentorship</div>
+      <div class="b-d">I mentor data analysts at every stage, from aspiring beginners to mid level professionals, and I have mentored more than 100 people so far.</div>
+    </div>
+    <div>
+      <div class="b-t">Writing</div>
+      <div class="b-d">I write about data, AI systems and what it takes to build in public, and I share it on <a href="https://medium.com/@paul.fadebayo" target="_blank" rel="noopener">Medium ↗</a>.</div>
+    </div>
+    <div>
+      <div class="b-t">Learning</div>
+      <div class="b-d">Finance, business analysis and data science, through formal study and a lot of learning on my own. The certifications mark progress, and curiosity is what keeps it going.</div>
+    </div>
+  </div>
+  <div class="actions">
+    <a href="index.html#contact" class="btn-dark">Work with me</a>
+    <a href="index.html" class="btn-ghost">Back to portfolio</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">© 2026 Adebayo Paul Femi · Founder, Nexhull</div>
+  <div class="fr"><a href="index.html">pauladebayo.com</a></div>
+</footer>
+
+<script>
+/* Night sky: a faint twinkling starfield and shooting stars in dark mode, matching the portfolio page */
+(function(){
+  var cv = document.getElementById('weather-canvas'); if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, raf = null, last = 0, on = false;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var bg = [], shots = [], timer = 0, gap = 1.2, MAX = 6;
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function size(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  size(); window.addEventListener('resize', size);
+  function seed(){ bg = []; for (var i = 0; i < 120; i++) bg.push({ x: Math.random(), y: Math.random(), r: rnd(.2, 1.4), p: rnd(0, 6.28), s: rnd(.5, 2) }); }
+  function spawn(){
+    var a = rnd(25, 55) * Math.PI / 180, sp = rnd(380, 700), len = rnd(120, 280), x, y;
+    if (Math.random() > .3) { x = rnd(W * .2, W * 1.1); y = rnd(-20, H * .35); } else { x = rnd(W * .7, W + 20); y = rnd(-20, H * .2); }
+    shots.push({ x: x, y: y, a: a, len: len, b: rnd(.55, 1), t: rnd(.8, 1.8), vx: -Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0, max: (len + W * .6) / sp });
+  }
+  function frame(ts){
+    if (!on) return;
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 1000, .05); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < bg.length; i++) {
+      var q = bg[i], al = .3 + .25 * Math.sin(q.p + ts * .001 * q.s);
+      ctx.beginPath(); ctx.arc(q.x * W, q.y * H, q.r, 0, 6.2832); ctx.fillStyle = 'rgba(220,220,255,' + al + ')'; ctx.fill();
+    }
+    if (!reduce) {
+      timer += dt;
+      if (timer >= gap && shots.length < MAX) { spawn(); timer = 0; gap = rnd(.8, 2.8); }
+      for (var k = shots.length - 1; k >= 0; k--) {
+        var s = shots[k]; s.life += dt;
+        if (s.life > s.max + .3) { shots.splice(k, 1); continue; }
+        var hx = s.x + s.vx * s.life, hy = s.y + s.vy * s.life;
+        var al2 = s.b * Math.min(1, s.life / .08) * Math.max(0, 1 - (s.life - s.max) / .3);
+        if (al2 <= 0) continue;
+        var tx = hx + Math.cos(s.a) * s.len, ty = hy - Math.sin(s.a) * s.len;
+        var g = ctx.createLinearGradient(hx, hy, tx, ty);
+        g.addColorStop(0, 'rgba(255,255,255,' + al2 + ')'); g.addColorStop(.12, 'rgba(200,210,255,' + al2 * .7 + ')');
+        g.addColorStop(.4, 'rgba(160,180,255,' + al2 * .25 + ')'); g.addColorStop(1, 'rgba(120,140,255,0)');
+        ctx.save(); ctx.strokeStyle = g; ctx.lineWidth = s.t; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+        var gl = ctx.createRadialGradient(hx, hy, 0, hx, hy, 4);
+        gl.addColorStop(0, 'rgba(255,255,255,' + al2 * .9 + ')'); gl.addColorStop(.4, 'rgba(200,215,255,' + al2 * .4 + ')'); gl.addColorStop(1, 'rgba(140,160,255,0)');
+        ctx.beginPath(); ctx.arc(hx, hy, 4, 0, 6.2832); ctx.fillStyle = gl; ctx.fill(); ctx.restore();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  window.nightSky = function(dark){
+    if (dark && !on) { on = true; last = 0; seed(); shots.length = 0; cv.classList.add('visible'); raf = requestAnimationFrame(frame); }
+    else if (!dark && on) { on = false; cv.classList.remove('visible'); setTimeout(function(){ if (!on) { if (raf) cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); } }, 1000); }
+  };
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && raf) { cancelAnimationFrame(raf); raf = null; } else if (!document.hidden && on && !raf) { last = 0; raf = requestAnimationFrame(frame); } });
+  window.nightSky(document.body.classList.contains('dark'));
+})();
+</script>
+<script>
+/* Theme switcher: remembers an explicit choice, otherwise follows the device */
+(function(){
+  var btn = document.getElementById('theme-toggle'), icon = document.getElementById('theme-icon'), lbl = document.getElementById('theme-lbl');
+  function paint(){ var d = document.body.classList.contains('dark'); icon.textContent = d ? '☾' : '☀'; lbl.textContent = d ? 'Dark' : 'Light'; if (window.nightSky) window.nightSky(d); }
+  function set(d, save){
+    document.body.classList.toggle('dark', d);
+    document.documentElement.style.colorScheme = d ? 'dark' : 'light';
+    if (save) { try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {} }
+    paint();
+  }
+  paint();
+  btn.addEventListener('click', function(){ set(!document.body.classList.contains('dark'), true); });
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq) {
+    var onChange = function(e){ var t = null; try { t = localStorage.getItem('theme'); } catch (x) {} if (!t) set(e.matches, false); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+})();
+
+/* Scroll reveals */
+(function(){
+  var els = document.querySelectorAll('.reveal, .hull');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* Hull layers: colour each band, and link hovering a layer to its band */
+(function(){
+  var shades = ['#2d6a4f', '#3d7a5f', '#5a8f78', '#86ad9b', '#b9cfc4'];
+  var bands = document.querySelectorAll('.hull .band');
+  function colour(){
+    var dark = document.body.classList.contains('dark');
+    bands.forEach(function(b){
+      var i = +b.getAttribute('data-i');
+      var p = b.querySelector('path'), t = b.querySelector('text');
+      p.setAttribute('fill', dark ? ['#1f4a37', '#24573f', '#2b6449', '#337153', '#3b7e5d'][i] : shades[4 - i]);
+      p.setAttribute('stroke', dark ? '#0e0e0d' : '#fafaf8'); p.setAttribute('stroke-width', '2');
+      t.setAttribute('fill', dark ? '#e8efe9' : (i >= 3 ? '#ffffff' : '#0e0e0d'));
+    });
+  }
+  colour();
+  new MutationObserver(colour).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('.layer').forEach(function(l){
+    var i = l.getAttribute('data-i'), band = document.querySelector('.hull .band[data-i="' + i + '"]');
+    l.addEventListener('mouseenter', function(){ l.classList.add('on'); if (band) band.style.filter = 'brightness(1.12) drop-shadow(0 6px 10px rgba(0,0,0,.18))'; });
+    l.addEventListener('mouseleave', function(){ l.classList.remove('on'); if (band) band.style.filter = ''; });
+  });
+})();
+</script>
+<script>
+/* ── PAGE TRANSITIONS ─────────────────────────────────────────────────────── */
+(function(){
+  var html = document.documentElement;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* Arriving: flow the page up from underneath, then honour any #section in the link */
+  if (html.classList.contains('pt-in')) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      html.classList.add('pt-go');
+      html.classList.remove('pt-in');
+      setTimeout(function(){
+        html.classList.remove('pt-go');
+        var t = null;
+        try { t = location.hash && document.querySelector(location.hash); } catch (e) {}
+        if (t) {
+          var nav = document.querySelector('nav'), nh = nav ? nav.getBoundingClientRect().height : 0;
+          window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - nh - 16, behavior: 'smooth' });
+        }
+      }, 1400);
+    }); });
+  }
+
+  /* Leaving: content rises away, then the next page loads */
+  document.addEventListener('click', function(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.hasAttribute('download')) return;
+    if (a.target && a.target !== '_self') return;              /* new tabs behave normally */
+    var url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+    if (url.protocol !== location.protocol || url.host !== location.host) return;   /* other sites, mailto */
+    if (url.pathname === location.pathname) return;            /* links within this page */
+    e.preventDefault();
+    if (reduce) { location.href = url.href; return; }
+    try { sessionStorage.setItem('pt-nav', '1'); } catch (x) {}
+    html.classList.remove('pt-in', 'pt-go');
+    html.classList.add('pt-out');
+    setTimeout(function(){ location.href = url.href; }, 650);
+  });
+
+  /* Back and forward buttons restore pages from cache: make sure they are never left hidden */
+  window.addEventListener('pageshow', function(e){ if (e.persisted) html.classList.remove('pt-out', 'pt-in', 'pt-go'); });
+})();
+</script>
+
+</body>
+</html>
