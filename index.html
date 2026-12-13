@@ -3257,6 +3257,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
       if(p<1) requestAnimationFrame(frame); else { if(layer.parentNode) layer.parentNode.removeChild(layer); done(); }
     }
     apply(fwd?0:1);
+    /* scrollTop is ignored on a detached node, so restore the scroll position now that the copies are in the page */
+    fc.scrollTop=top; lc.scrollTop=top;
     requestAnimationFrame(frame);
   }
   function go(i,push){
