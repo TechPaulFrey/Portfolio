@@ -757,6 +757,34 @@ body.dark .sk-card .skill-secondary,body.dark .sk-also .skill-secondary{color:#b
 .sk-also-k{font-family:'Calibri',Calibri,Consolas,monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .sk-card .skill-primary,.sk-card .skill-secondary,.sk-also .skill-secondary{white-space:normal}
 @media(max-width:760px){.sk-grid{grid-template-columns:1fr;gap:1rem}.sk-card{padding:1.3rem 1.2rem 1.1rem}}
+/* About: one "More about me" button that rests under the portrait and glides down to the end of the text as you scroll, and back up again */
+#about-grid{position:relative}
+.about-slot{display:block;height:3.4rem;width:100%}
+#about-slot-a{margin-top:-.6rem}
+.about-glide-btn{position:absolute;left:0;top:0;z-index:3;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+  box-shadow:0 10px 22px -12px rgba(14,14,13,.55);will-change:translate;translate:0 0;
+  transition:translate .95s cubic-bezier(.65,0,.28,1),opacity .3s,box-shadow .4s}
+.about-glide-btn.no-anim{transition:none}
+.about-glide-btn span{display:inline-block;transition:transform .35s var(--spring)}
+.about-glide-btn:hover span{transform:translateX(4px)}
+.about-glide-btn.moving{box-shadow:0 18px 30px -14px rgba(14,14,13,.5)}
+@media (prefers-reduced-motion:reduce){.about-glide-btn{transition:none}}
+/* glass: transparent and glossy */
+.btn-dark.about-glide-btn{color:var(--black);padding:.7rem 1.5rem;font-weight:500;border:1px solid rgba(14,14,13,.16);
+  background:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(120,118,108,.1) 48%,rgba(120,118,108,.16) 52%,rgba(255,255,255,.3) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 -1px 0 rgba(14,14,13,.12) inset,0 14px 26px -14px rgba(14,14,13,.5)}
+.btn-dark.about-glide-btn:hover{opacity:1;box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 -1px 0 rgba(14,14,13,.1) inset,0 18px 30px -14px rgba(14,14,13,.5)}
+.btn-dark.about-glide-btn::before{content:'';position:absolute;left:6%;right:6%;top:2px;height:46%;border-radius:100px;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.btn-dark.about-glide-btn::after{z-index:1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--glide)}
+.btn-dark.about-glide-btn:hover::after{transform:translateX(120%)}
+body.dark .btn-dark.about-glide-btn{border-color:rgba(255,255,255,.28);
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,.03) 52%,rgba(255,255,255,.1) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 14px 28px -14px rgba(0,0,0,.8),0 0 18px -6px rgba(250,250,248,.18)}
+body.dark .btn-dark.about-glide-btn::before{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))}
+body.dark .btn-dark.about-glide-btn::after{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.btn-dark.about-glide-btn{background:rgba(246,244,238,.95)}body.dark .btn-dark.about-glide-btn{background:rgba(40,40,38,.95)}}
 /* ── PEEL: the corner lifts and the page rolls over onto itself ── */
 .peel{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .peel .pl{position:absolute;inset:0}
@@ -1013,10 +1041,14 @@ html.scrolling .pg-arrow svg,html.scrolling .pg-arrow svg path{animation-play-st
   <div class="lbl">Introduction</div>
   <!-- CHANGED: Heading is now a declaration, not a qualifier -->
   <h2 class="sh">Beyond dashboards.<br>Into <em>intelligence.</em></h2>
-  <div class="about-grid reveal">
+  <div class="about-grid reveal" id="about-grid">
+    <a href="about.html" class="btn-dark about-glide-btn" id="about-btn">More about me <span aria-hidden="true">→</span></a>
+    <div class="about-pic-col">
     <div style="width:100%;max-width:320px;aspect-ratio:4/5;margin-bottom:2rem;border-radius:4px;overflow:hidden;border:1px solid #e4e3df;">
   <img src="Adebayo Paul Femi.png" alt="Portrait of Adebayo Paul Femi" width="640" height="800" decoding="async" style="width:100%;height:100%;object-fit:cover;">
 </div>
+    <span class="about-slot" id="about-slot-a" aria-hidden="true"></span>
+    </div>
     <div>
       <p class="about-lead">I don't just analyze data. I build, automate, test and secure the systems that make it useful.</p>
       <div class="about-body">
@@ -1027,7 +1059,7 @@ html.scrolling .pg-arrow svg,html.scrolling .pg-arrow svg path{animation-play-st
         <p>My technical toolkit includes Python, SQL, Power BI, Playwright, Selenium, JavaScript, Node.js, n8n, Docker and security testing tools such as Burp Suite and OWASP ZAP.</p>
         <p>I'm interested in opportunities where data, engineering and intelligent automation come together to solve meaningful problems.</p>
       </div>
-      <a href="about.html" class="btn-ghost" style="display:inline-block;margin-top:2rem">More about me →</a>
+      <span class="about-slot" id="about-slot-b" aria-hidden="true"></span>
     </div>
     <div>
       <div class="drow"><div class="dk">Location</div><div class="dv">US & EMEA</div></div>
@@ -2338,7 +2370,7 @@ html.scrolling .pg-arrow svg,html.scrolling .pg-arrow svg path{animation-play-st
             </div>
             <div>
               <label style="font-family:'Calibri',Calibri,Consolas,monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem">Your Email</label>
-              <input id="cf-email" type="email" placeholder="work@pauladebayo.com"
+              <input id="cf-email" type="email" placeholder="you@company.com"
                 style="width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:4px;background:var(--white);color:var(--black);font-family:'Calibri',Calibri,Arial,sans-serif;font-size:.88rem;outline:none;transition:border-color .15s"
                 onfocus="this.style.borderColor='var(--black)'" onblur="this.style.borderColor='var(--border)'">
             </div>
@@ -3387,5 +3419,34 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 })();
 </script>
 
+<script>
+/* About: the "More about me" button rests under the portrait, glides to the end of the text when you scroll down, and back up when you return */
+(function(){
+  var pg=document.getElementById('pg-about'), btn=document.getElementById('about-btn'),
+      A=document.getElementById('about-slot-a'), B=document.getElementById('about-slot-b'), grid=document.getElementById('about-grid');
+  if(!pg||!btn||!A||!B||!grid) return;
+  var down=false, t=0;
+  function pos(el){ var g=grid.getBoundingClientRect(), r=el.getBoundingClientRect(); return [Math.round(r.left-g.left), Math.round(r.top-g.top+(r.height-btn.offsetHeight)/2)]; }
+  function place(instant){
+    var p=pos(down?B:A);
+    if(instant) btn.classList.add('no-anim');
+    btn.style.translate=p[0]+'px '+p[1]+'px';
+    if(instant){ void btn.offsetWidth; btn.classList.remove('no-anim'); }
+  }
+  function onScroll(){
+    var y=pg.scrollTop, want=down?(y>40):(y>110);
+    if(want!==down){ down=want; btn.classList.add('moving'); place(false); clearTimeout(t); t=setTimeout(function(){btn.classList.remove('moving');},1000); }
+  }
+  pg.addEventListener('scroll',onScroll,{passive:true});
+  function refresh(){ down=pg.scrollTop>110; place(true); }
+  window.addEventListener('resize',refresh);
+  window.addEventListener('load',refresh);
+  try{ new ResizeObserver(function(){ place(true); }).observe(grid); }catch(e){}
+  var img=grid.querySelector('img'); if(img&&!img.complete) img.addEventListener('load',refresh);
+  /* the page is hidden until its turn: place the button once it becomes visible */
+  try{ new MutationObserver(function(){ if(pg.classList.contains('on')) refresh(); }).observe(pg,{attributes:true,attributeFilter:['class']}); }catch(e){}
+  refresh();
+})();
+</script>
 </body>
 </html>
